@@ -108,7 +108,7 @@ if __name__ == "__main__":
     currentformatedate=currentdate.strftime("%d%m%Y")
     bucket = "bhavcopy-staging"
     try:
-        result = download_nse_files(bucket,"02092025")
+        result = download_nse_files(bucket,currentformatedate)
         engine=create_database()
         saved_data=retrieve_data_s3("bhavcopy-staging","MCAP","NSEBhavcopy",engine)
         pprint.pprint(saved_data)
